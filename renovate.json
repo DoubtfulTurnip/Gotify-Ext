@@ -4,5 +4,16 @@
     "github>DoubtfulTurnip/.github:renovate-config"
   ],
   "forkProcessing": "enabled",
-  "automerge": false
+  "automerge": false,
+  "packageRules": [
+    {
+      "description": "Angular and its builders must move together",
+      "matchPackageNames": [
+        "@angular/**",
+        "@angular-devkit/**",
+        "@angular-builders/**"
+      ],
+      "groupName": "angular"
+    }
+  ]
 }
