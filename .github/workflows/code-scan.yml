@@ -12,4 +12,4 @@ permissions:
 
 jobs:
   code-scan:
-    uses: DoubtfulTurnip/.github/.github/workflows/code-scan.yml@1c2af56a5c70500d06f96c1bfb8fa351010ed9bd # main
+    uses: DoubtfulTurnip/.github/.github/workflows/code-scan.yml@7a15c328a7f616095c5aa9649aaae7b8998661ff # main
