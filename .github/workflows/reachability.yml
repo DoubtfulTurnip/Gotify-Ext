@@ -1,0 +1,16 @@
+name: Reachability
+
+on:
+  workflow_dispatch:
+  pull_request:
+  push:
+    branches: [master]
+
+permissions:
+  contents: read
+
+jobs:
+  reachability:
+    uses: DoubtfulTurnip/.github/.github/workflows/reachability.yml@c7becf9a09eca7c3984cab30d8a6e1235ee3cd47 # main
+    with:
+      project-name: ${{ github.event.repository.name }}
