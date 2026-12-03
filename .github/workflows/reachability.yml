@@ -11,6 +11,6 @@ permissions:
 
 jobs:
   reachability:
-    uses: DoubtfulTurnip/.github/.github/workflows/reachability.yml@4a4bd20a93df3fba0c93e75b21d38a00c0524d54 # main
+    uses: DoubtfulTurnip/.github/.github/workflows/reachability.yml@f55f7663f6d11303c7a9e3d2b0a6a9bff8251d3a # main
     with:
       project-name: ${{ github.event.repository.name }}
