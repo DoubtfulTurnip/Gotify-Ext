@@ -1,0 +1,48 @@
+name: Reachability
+
+on:
+  workflow_dispatch:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: reachability-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  reachability:
+    if: github.event_name != 'pull_request' && github.ref_type == 'branch' && github.ref_name == github.event.repository.default_branch
+    uses: DoubtfulTurnip/.github/.github/workflows/reachability.yml@f55f7663f6d11303c7a9e3d2b0a6a9bff8251d3a # main
+    with:
+      project-name: ${{ github.event.repository.name }}
+
+  dependency-review:
+    name: PR dependency review
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - name: Review additions against the GitHub advisory database
+        id: dependency_review
+        continue-on-error: true
+        uses: actions/dependency-review-action@a1d282b36b6f3519aa1f3fc636f609c47dddb294 # v5.0.0
+        with:
+          warn-only: true
+          comment-summary-in-pr: never
+          retry-on-snapshot-warnings: true
+          retry-on-snapshot-warnings-timeout: 30
+      - name: Report coverage
+        if: always()
+        env:
+          REVIEW_OUTCOME: ${{ steps.dependency_review.outcome }}
+        run: |
+          if [ "$REVIEW_OUTCOME" != success ]; then
+            echo "Dependency review unavailable. Inspect changed dependency files and advisories before merging." >> "$GITHUB_STEP_SUMMARY"
+          fi
+          echo "Deep reachability is deferred to the default branch. PR reachability is unknown." >> "$GITHUB_STEP_SUMMARY"
