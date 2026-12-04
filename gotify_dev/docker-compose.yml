@@ -3,7 +3,7 @@ version: '3.8'
 services:
   gotify_server:
     container_name: "gotify_server"
-    image: gotify/server
+    image: gotify/server@sha256:44fc5bbd1c0618878e33073d38c2c13126b48f245c3fe12236b1da48eb203b86
     volumes:
       - ./gotify/data:/app/data
     environment:
@@ -15,7 +15,7 @@ services:
       - 8000:80
   ng_cli:
     container_name: "ng_cli"
-    image: trion/ng-cli
+    image: trion/ng-cli@sha256:7db7902941c03bd03e51415f7f6410abdf1c550bf357c9cff127183c3d25717f
     command: sh -c "[ -d \"node_modules\" ] || npm install && ng build --watch"
     volumes:
       - ..:/app
