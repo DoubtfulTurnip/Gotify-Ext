@@ -66,13 +66,13 @@
       "glob": "14.0.6"
     },
     "glob@14": {
-      "minimatch": "11.0.8"
+      "minimatch": "11.0.10"
     },
     "@tufjs/models": {
-      "minimatch": "11.0.8"
+      "minimatch": "11.0.10"
     },
     "ignore-walk": {
-      "minimatch": "11.0.8"
+      "minimatch": "11.0.10"
     },
     "sockjs": {
       "uuid": "11.1.1"
