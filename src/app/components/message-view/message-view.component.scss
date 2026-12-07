@@ -1,5 +1,7 @@
 :host {
   width: 85%;
+  min-width: 0;
+  max-width: 100%;
 }
 
 // Empty state
@@ -57,6 +59,8 @@
   box-shadow: 0 1px 3px var(--card-shadow-1), 0 1px 2px var(--card-shadow-2) !important;
   transition: box-shadow 0.2s ease;
   overflow: hidden;
+  min-width: 0;
+  max-width: 100%;
 
   &:hover {
     box-shadow: 0 3px 8px var(--card-shadow-hover-1), 0 2px 4px var(--card-shadow-hover-2) !important;
@@ -99,6 +103,8 @@
   padding: 8px 16px !important;
   overflow-wrap: break-word;
   word-break: break-word;
+  min-width: 0;
+  max-width: 100%;
   font-size: 13px;
   line-height: 1.5;
   color: var(--text-primary);
@@ -107,6 +113,7 @@
   ::ng-deep .md-image-block {
     text-align: center;
     margin: 10px 0;
+    max-width: 100%;
   }
 
   ::ng-deep .md-image {
@@ -125,6 +132,12 @@
   ::ng-deep .md-image-link {
     text-decoration: none;
     display: inline-block;
+    max-width: 100%;
+  }
+
+  ::ng-deep img {
+    max-width: 100%;
+    height: auto;
   }
 
   ::ng-deep p {
@@ -317,6 +330,8 @@
 
 .message-body {
   position: relative;
+  min-width: 0;
+  max-width: 100%;
 
   &.collapsed {
     max-height: 260px;
