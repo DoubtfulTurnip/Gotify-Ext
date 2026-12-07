@@ -8,16 +8,11 @@
 | Node.js | 22.x (download: https://nodejs.org/) |
 | npm | 10.x (bundled with Node.js 22) |
 
-> **Note:** Node.js 22 dropped support for OpenSSL's legacy MD4 hash algorithm.
-> Angular 11's bundler (webpack 4) requires it internally. The `.npmrc` file in
-> this repository sets `node-options=--openssl-legacy-provider` automatically so
-> that all `npm run` commands work without any extra flags.
-
 ## Steps
 
-1. **Install dependencies**
+1. **Install dependencies (from the lockfile)**
    ```
-   npm install
+   npm ci
    ```
 
 2. **Build the extension and package the XPI**
@@ -29,7 +24,7 @@ The signed-ready XPI will be created at `dist/gotify-markdown.xpi`.
 
 ## What the build does
 
-- `ng build --prod` — compiles TypeScript source and SCSS, bundles with webpack (via Angular CLI 11), and outputs minified JS/CSS to `dist/gotify-ext/`
+- `ng build --configuration production` — compiles TypeScript source and SCSS, bundles with webpack (Angular 21 via `@angular-builders/custom-webpack`), and outputs minified JS/CSS to `dist/gotify-ext/`
 - `node build-xpi.js` — copies `src/manifest.prod.json` into the dist folder (with version substitution) and zips the result into `dist/gotify-markdown.xpi`
 
 ## Source layout
