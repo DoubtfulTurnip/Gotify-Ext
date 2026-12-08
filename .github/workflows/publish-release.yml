@@ -1,0 +1,83 @@
+name: Publish approved release
+
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_run:
+    workflows: ['Submit to AMO']
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-release
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == 'DoubtfulTurnip/Gotify-Ext'
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      AMO_JWT_ISSUER: ${{ secrets.AMO_JWT_ISSUER }}
+      AMO_JWT_SECRET: ${{ secrets.AMO_JWT_SECRET }}
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Check whether the current version needs a release
+        id: check
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          if gh release view "v$VERSION" >/dev/null 2>&1; then
+            echo "Release v$VERSION already exists."
+            echo "needed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          GUID=$(node -p "require('./src/manifest.prod.json').browser_specific_settings.gecko.id")
+          RESULT=$(node .github/scripts/amo.js status "$GUID" "$VERSION")
+          echo "AMO status: $RESULT"
+          EXISTS=$(echo "$RESULT" | node -p "JSON.parse(require('fs').readFileSync(0,'utf8')).exists")
+          STATUS=$(echo "$RESULT" | node -p "JSON.parse(require('fs').readFileSync(0,'utf8')).status || ''")
+          URL=$(echo "$RESULT" | node -p "JSON.parse(require('fs').readFileSync(0,'utf8')).url || ''")
+          if [ "$EXISTS" != "true" ]; then
+            echo "Version $VERSION has not been submitted to AMO yet."
+            echo "needed=false" >> "$GITHUB_OUTPUT"
+          elif [ "$STATUS" = "public" ] && [ -n "$URL" ]; then
+            echo "needed=true" >> "$GITHUB_OUTPUT"
+            echo "url=$URL" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::Version $VERSION is on AMO with status '$STATUS', waiting for approval."
+            echo "needed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Download and verify the signed XPI
+        if: steps.check.outputs.needed == 'true'
+        run: |
+          VERSION='${{ steps.check.outputs.version }}'
+          mkdir -p dist/signed
+          FINAL="dist/signed/got-ext-$VERSION-firefox-signed.xpi"
+          node .github/scripts/amo.js download '${{ steps.check.outputs.url }}' "$FINAL"
+          if ! unzip -l "$FINAL" | grep -q 'META-INF/mozilla.rsa'; then
+            echo "::error::Downloaded XPI has no META-INF/mozilla.rsa, not signed by Mozilla"
+            exit 1
+          fi
+          (cd dist/signed && sha256sum "$(basename "$FINAL")" > "got-ext-$VERSION-checksums.txt")
+
+      - name: Create GitHub release
+        if: steps.check.outputs.needed == 'true'
+        run: |
+          VERSION='${{ steps.check.outputs.version }}'
+          TARGET=$(git log -S"\"version\": \"$VERSION\"" --format=%H --reverse -- package.json | head -n1)
+          gh release create "v$VERSION" \
+            --target "${TARGET:-$GITHUB_SHA}" \
+            --title "Gotify Notifications v$VERSION" \
+            --generate-notes \
+            "dist/signed/got-ext-$VERSION-firefox-signed.xpi" \
+            "dist/signed/got-ext-$VERSION-checksums.txt"
