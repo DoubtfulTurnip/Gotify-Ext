@@ -36,8 +36,8 @@
   },
   "devDependencies": {
     "@angular-builders/custom-webpack": "21.1.0",
-    "@angular-devkit/build-angular": "21.2.31",
-    "@angular/cli": "21.2.31",
+    "@angular-devkit/build-angular": "21.2.32",
+    "@angular/cli": "21.2.32",
     "@angular/compiler-cli": "21.2.27",
     "@angular/language-service": "21.2.27",
     "@types/chrome": "0.3.9",
