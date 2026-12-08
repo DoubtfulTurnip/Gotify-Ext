@@ -18,7 +18,6 @@ import {MatSelectModule} from "@angular/material/select";
 import {MatSidenavModule} from "@angular/material/sidenav";
 import {MatToolbarModule} from "@angular/material/toolbar";
 import {BrowserAnimationsModule} from "@angular/platform-browser/animations";
-import {FontAwesomeModule} from "@fortawesome/angular-fontawesome";
 import {NgScrollbarModule, provideScrollbarOptions, provideScrollbarPolyfill} from "ngx-scrollbar";
 import {ToastrModule} from "ngx-toastr";
 import {AppComponent} from "./app.component";
@@ -61,7 +60,6 @@ import {MarkdownPipe} from "./pipes/markdown.pipe";
     MatCardModule,
     MatGridListModule,
     NgScrollbarModule,
-    FontAwesomeModule,
     ToastrModule.forRoot({
       countDuplicates: true,
       maxOpened: 5,

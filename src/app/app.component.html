@@ -56,12 +56,12 @@
           <button mat-icon-button
                   (click)="themeService.toggle()"
                   title="Toggle dark mode">
-            <fa-icon [icon]="themeService.isDark() ? faSun : faMoon"></fa-icon>
+            <mat-icon>{{themeService.isDark() ? 'light_mode' : 'dark_mode'}}</mat-icon>
           </button>
           <button *ngIf="currentURL !== '' && currentURL !== 'Gotify - All'"
                   mat-stroked-button
                   (click)="mgmt.toggle()">
-            <fa-icon [icon]="faCog"></fa-icon>
+            <mat-icon>settings</mat-icon>
           </button>
         </mat-toolbar>
         <div class="content">

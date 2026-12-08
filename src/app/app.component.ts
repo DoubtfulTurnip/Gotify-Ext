@@ -1,9 +1,6 @@
 import {AfterViewInit, Component, OnInit, ViewChild} from "@angular/core";
 import {MatSidenav} from "@angular/material/sidenav";
 import {ActivationEnd, Router} from "@angular/router";
-import {faCog} from "@fortawesome/free-solid-svg-icons/faCog";
-import {faMoon} from "@fortawesome/free-solid-svg-icons/faMoon";
-import {faSun} from "@fortawesome/free-solid-svg-icons/faSun";
 import {NgScrollbar} from "ngx-scrollbar";
 import {filter, first} from "rxjs/operators";
 import {environment} from "../environments/environment";
@@ -23,9 +20,6 @@ import {ThemeService} from "./services/theme.service";
   templateUrl: "./app.component.html",
 })
 export class AppComponent implements OnInit, AfterViewInit {
-  public faCog = faCog;
-  public faMoon = faMoon;
-  public faSun = faSun;
   public title = "gotify-ext";
   public currentURL = "";
   @ViewChild("sidenav") public sidenav: MatSidenav;
