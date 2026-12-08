@@ -70,14 +70,22 @@ jobs:
           fi
           (cd dist/signed && sha256sum "$(basename "$FINAL")" > "got-ext-$VERSION-checksums.txt")
 
-      - name: Create GitHub release
+      - name: Find the commit that set this version
+        id: target
         if: steps.check.outputs.needed == 'true'
         run: |
           VERSION='${{ steps.check.outputs.version }}'
           TARGET=$(git log -S"\"version\": \"$VERSION\"" --format=%H --reverse -- package.json | head -n1)
-          gh release create "v$VERSION" \
-            --target "${TARGET:-$GITHUB_SHA}" \
-            --title "Gotify Notifications v$VERSION" \
-            --generate-notes \
-            "dist/signed/got-ext-$VERSION-firefox-signed.xpi" \
-            "dist/signed/got-ext-$VERSION-checksums.txt"
+          echo "sha=${TARGET:-$GITHUB_SHA}" >> "$GITHUB_OUTPUT"
+
+      - name: Create GitHub release
+        if: steps.check.outputs.needed == 'true'
+        uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2
+        with:
+          tag_name: v${{ steps.check.outputs.version }}
+          target_commitish: ${{ steps.target.outputs.sha }}
+          name: Gotify Notifications v${{ steps.check.outputs.version }}
+          generate_release_notes: true
+          files: |
+            dist/signed/got-ext-${{ steps.check.outputs.version }}-firefox-signed.xpi
+            dist/signed/got-ext-${{ steps.check.outputs.version }}-checksums.txt
