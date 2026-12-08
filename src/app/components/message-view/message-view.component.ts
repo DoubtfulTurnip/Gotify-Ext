@@ -1,6 +1,5 @@
 import {ChangeDetectorRef, Component, OnDestroy, OnInit, ViewChild} from "@angular/core";
 import {ActivatedRoute} from "@angular/router";
-import {faTrashAlt} from "@fortawesome/free-solid-svg-icons/faTrashAlt";
 import {Subject} from "rxjs";
 import {takeUntil} from "rxjs/operators";
 import {GotifySocket} from "../../classes/gotify-socket";
@@ -28,7 +27,6 @@ export class MessageViewComponent implements OnInit, OnDestroy {
 
   private appIcons = new Map<string, string>();
 
-  public faTrashAlt = faTrashAlt;
   public url: string;
   public messages: Message[];
   public viewMessages: Message[] = [];
