@@ -13,6 +13,13 @@
         "@angular-builders/**"
       ],
       "groupName": "angular"
+    },
+    {
+      "description": "Angular 21 supports TypeScript 5.9 only (>=5.9 <6.0 for the builder)",
+      "matchPackageNames": [
+        "typescript"
+      ],
+      "allowedVersions": "<6.0.0"
     }
   ]
 }
