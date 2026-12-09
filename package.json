@@ -39,7 +39,7 @@
     "@angular/language-service": "21.2.27",
     "@types/chrome": "0.3.10",
     "@types/jasmine": "7.0.0",
-    "@types/node": "22.20.7",
+    "@types/node": "26.6.7",
     "chrome-webstore-upload-cli": "4.0.2",
     "jasmine-core": "7.0.2",
     "karma": "6.4.4",
