@@ -37,7 +37,7 @@
     "@angular/cli": "21.2.32",
     "@angular/compiler-cli": "21.2.27",
     "@angular/language-service": "21.2.27",
-    "@types/chrome": "0.3.9",
+    "@types/chrome": "0.3.10",
     "@types/jasmine": "7.0.0",
     "@types/node": "22.20.7",
     "chrome-webstore-upload-cli": "4.0.2",
