@@ -16,7 +16,7 @@ concurrency:
 jobs:
   reachability:
     if: github.event_name != 'pull_request' && github.ref_type == 'branch' && github.ref_name == github.event.repository.default_branch
-    uses: DoubtfulTurnip/.github/.github/workflows/reachability.yml@f55f7663f6d11303c7a9e3d2b0a6a9bff8251d3a # main
+    uses: DoubtfulTurnip/.github/.github/workflows/reachability.yml@ad393a78034998b8551c44b1beaa6ebb68dcfba0 # main
     with:
       project-name: ${{ github.event.repository.name }}
 
