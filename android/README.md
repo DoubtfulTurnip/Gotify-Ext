@@ -5,7 +5,7 @@ ID: `io.github.doubtfulturnip.gotifyext`. Android source is MIT-licensed
 ([LICENSE](LICENSE)); see [provenance](UPSTREAM.md). This is not an official
 Gotify release or a replacement for an installed official Gotify APK.
 
-Install from the [Android release page](https://github.com/DoubtfulTurnip/Gotify-Apps/releases/tag/android-v0.1.0) once the signing workflow has published the APK and SHA-256 file. This is a separate release series; the browser version stays unchanged. Hosted native build and hardware-emulator smoke tests passed on API 30, 35 and 36.
+Install the signed APK from the [latest Gotify Apps suite release](https://github.com/DoubtfulTurnip/Gotify-Apps/releases/latest). Android retains its independent native version and signing identity; the Firefox extension is included in the same suite download page. The original Android releases and download URLs remain available. Hosted native build and hardware-emulator smoke tests passed on API 30, 35 and 36.
 
 ## Features
 

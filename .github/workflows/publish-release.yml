@@ -79,6 +79,7 @@ jobs:
           target_commitish: ${{ github.sha }}
           name: Gotify Notifications v${{ steps.check.outputs.version }}
           generate_release_notes: true
+          make_latest: false # The verified suite release owns the latest download page.
           files: |
             dist/signed/got-ext-${{ steps.check.outputs.version }}-firefox-signed.xpi
             dist/signed/got-ext-${{ steps.check.outputs.version }}-checksums.txt

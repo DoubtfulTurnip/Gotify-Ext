@@ -1,0 +1,29 @@
+{
+  "suiteVersion": "1.0.0",
+  "apps": [
+    {
+      "app": "firefox",
+      "version": "0.8.1",
+      "tag": "v0.8.1",
+      "commit": "18f6d0a8a47b6172cee062792333c6dfce1c9ab1",
+      "asset": "got-ext-0.8.1-firefox-signed.xpi",
+      "sha256": "556f5aa617286be24cd4205ddbffef6898a81a58618cafde0a4cf09121a9b16e",
+      "checksumAsset": "got-ext-0.8.1-checksums.txt",
+      "checksumSha256": "fb40ac5155c75c134d0268b8c27da4b319434255482fc9fc424a01485b256036",
+      "identity": "gotify-markdown@custom"
+    },
+    {
+      "app": "android",
+      "version": "0.1.0",
+      "tag": "android-v0.1.0",
+      "commit": "87df568d0df13db62e12751aa12afb56bc48a44b",
+      "asset": "Gotify-Ext-Android-0.1.0.apk",
+      "sha256": "b8772b96cff65798a2c1006e5593bbf1ebfe7da9ef50014a03df17d8eaeed6ef",
+      "checksumAsset": "Gotify-Ext-Android-0.1.0.apk.sha256",
+      "checksumSha256": "7a7cad53fda3ecadc4c5517f962f55d522a565048afe10b3a099fd88c1d5ee8e",
+      "identity": "io.github.doubtfulturnip.gotifyext",
+      "versionCode": 1,
+      "certificateSha256": "3a87f28355950e7e510d55dfe638eb98fe57dd912988df0e3a72c420aa3c20e4"
+    }
+  ]
+}

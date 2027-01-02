@@ -6,12 +6,12 @@
 
 **Independent clients for your self-hosted Gotify notifications.**
 
-[![Latest signed browser release](https://img.shields.io/github/v/release/DoubtfulTurnip/Gotify-Apps?filter=v%2A&label=browser%20release)](https://github.com/DoubtfulTurnip/Gotify-Apps/releases/latest)
+[![Latest suite release](https://img.shields.io/github/v/release/DoubtfulTurnip/Gotify-Apps?filter=suite-v%2A&label=suite%20release)](https://github.com/DoubtfulTurnip/Gotify-Apps/releases/latest)
 [![CI](https://github.com/DoubtfulTurnip/Gotify-Apps/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/DoubtfulTurnip/Gotify-Apps/actions/workflows/ci.yml)
 ![Firefox and LibreWolf](https://img.shields.io/badge/browser-Firefox%20%7C%20LibreWolf-6b65b9)
-[![Android release](https://img.shields.io/github/v/release/DoubtfulTurnip/Gotify-Apps?filter=android-v%2A&label=Android%20release)](https://github.com/DoubtfulTurnip/Gotify-Apps/releases/tag/android-v0.1.0)
+[![Android release](https://img.shields.io/github/v/release/DoubtfulTurnip/Gotify-Apps?filter=android-v%2A&label=Android%20release)](https://github.com/DoubtfulTurnip/Gotify-Apps/releases/latest)
 
-[Browser download](https://github.com/DoubtfulTurnip/Gotify-Apps/releases/latest) · [Android download](https://github.com/DoubtfulTurnip/Gotify-Apps/releases/tag/android-v0.1.0) · [Setup guide](#connect-to-your-server) · [Report an issue](https://github.com/DoubtfulTurnip/Gotify-Apps/issues)
+[Download all apps](https://github.com/DoubtfulTurnip/Gotify-Apps/releases/latest) · [Setup guide](#connect-to-your-server) · [Report an issue](https://github.com/DoubtfulTurnip/Gotify-Apps/issues)
 
 </div>
 
@@ -19,12 +19,18 @@ An unofficial collection of clients for [Gotify](https://gotify.net/). Connect t
 
 ## Downloads
 
-| App | Availability | Download and guide |
-| :--- | :--- | :--- |
-| Gotify Notifications | Firefox and LibreWolf; signed **v0.8.1** | [Latest signed XPI](../../releases/latest) · [Setup](#connect-to-your-server) |
-| Gotify Ext for Android | Native Android 8.0+; separate signed release series | [Android release](../../releases/tag/android-v0.1.0) · [Android guide](android/README.md) |
+**[Get Gotify Apps](../../releases/latest)**. The latest suite release contains both signed applications in one place.
 
-The apps share feature goals, but retain independent versions, application identifiers and platform-appropriate signing. Android release tags use `android-v*`; browser version tags stay `v*`. Android releases will not replace the latest Firefox download. [Release and maintenance guide](docs/RELEASING.md).
+| App | Platform | Download and guide |
+| :--- | :--- | :--- |
+| Gotify Notifications | Firefox and LibreWolf | Choose the signed `.xpi` · [Setup](#connect-to-your-server) |
+| Gotify Ext for Android | Android 8.0+ | Choose the signed `.apk` · [Android guide](android/README.md) |
+
+The suite has its own version and includes the current independently versioned apps.
+Each retains its native identifier, signing key and update compatibility. The suite
+contains the exact signed assets from the original app releases, not newly signed
+copies. SHA-256 checksums and a manifest are included. Older releases and their
+download URLs remain available for compatibility. See the [release and maintenance guide](docs/RELEASING.md).
 
 ## Browser extension
 

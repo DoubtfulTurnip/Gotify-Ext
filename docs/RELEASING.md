@@ -7,7 +7,36 @@ Gotify Apps is a modular collection of independent Gotify clients. The repositor
 | Gotify Notifications | Root Angular project / `src/` | `package.json` SemVer, `vX.Y.Z` | Mozilla-signed Firefox/LibreWolf XPI plus checksum | `gotify-markdown@custom` |
 | Gotify Ext for Android | `android/` | `versionName` SemVer and increasing positive `versionCode` in `android/app/build.gradle.kts`, `android-vX.Y.Z` | Independently signed APK plus SHA-256 checksum | `io.github.doubtfulturnip.gotifyext` |
 
-Browser releases continue using the existing Mozilla unlisted signing and publication workflow. Android tags are not browser tags and Android releases are not marked latest, preserving the browser's latest signed XPI. Never replace a release asset, move an existing release tag, or weaken verification to make an update compatible.
+Both native release streams retain their existing signing and compatibility URLs.
+The public **suite release** uses its own `suite-vX.Y.Z` tag and is marked latest,
+containing the exact already-signed Firefox XPI and Android APK (plus their
+checksums). Existing `v*` and `android-v*` releases and assets remain immutable.
+Native compatibility releases are not marked latest, and native versions remain
+independent. Never replace a release asset, move an existing tag or weaken
+verification to preserve update compatibility.
+
+## Publishing the suite
+
+1. Complete the relevant app's native CI and signed release. Keep the unchanged
+   app's existing release and signature; do not rebuild it just to publish a suite.
+2. Update [suite-release.json](../suite-release.json): increment the suite SemVer,
+   pin each current app's native tag, exact commit, binary/checksum asset names and
+   SHA-256 digests from its published release. Record its native identity and
+   Android version code and public certificate digest.
+3. Open a normal PR. The suite verification job checks the manifest, immutable
+   native commits and asset digests, XPI version/identity/signature evidence, and
+   Android APK identity, version and existing signature using official tools.
+4. After approved merge on main, the suite workflow packages the existing verified
+   binaries and checksum files, verifies transfer integrity, creates a draft,
+   compares every uploaded asset digest and publishes the new suite release as
+   latest. No signing secret is supplied to the suite workflow. Manual dispatch
+   may retry an exact incomplete release; conflicting tags, bytes or source fail
+   closed. Only the suite release is featured as latest.
+5. Add future apps using the manifest and a dedicated platform verification adapter;
+   no app should be bundled without its native release/identity/signing checks.
+
+The suite version represents the collection, not an installed application version.
+Avoid bumping unchanged native apps solely to make their versions align.
 
 ## Common acceptance process
 

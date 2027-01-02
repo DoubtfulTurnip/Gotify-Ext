@@ -1,0 +1,76 @@
+name: Gotify Apps suite release
+
+on:
+  pull_request:
+    paths:
+      - 'suite-release.json'
+      - '.github/scripts/suite-release.py'
+      - '.github/scripts/test-suite-release.py'
+      - '.github/workflows/suite-release.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'suite-release.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: suite-release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    if: github.repository_id == '1168086007'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Run suite assembler tests
+        run: python3 .github/scripts/test-suite-release.py
+      - name: Assemble verified native releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/suite-release.py assemble "$RUNNER_TEMP/suite"
+      - name: Verify Android’s existing signature, version and package
+        run: |
+          bash android/tests/install-sdk.sh "build-tools;36.0.0"
+          manifest=suite-release.json
+          apk="$(jq -r '.apps[] | select(.app == "android") | .asset' "$manifest")"
+          version="$(jq -r '.apps[] | select(.app == "android") | .version' "$manifest")"
+          code="$(jq -r '.apps[] | select(.app == "android") | .versionCode' "$manifest")"
+          cert="$(jq -r '.apps[] | select(.app == "android") | .certificateSha256' "$manifest")"
+          bash android/tests/verify-release-apk.sh signed "$RUNNER_TEMP/suite/$apk" "$version" "$code" "$cert"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: verified-suite-release
+          path: ${{ runner.temp }}/suite/*
+          retention-days: 7
+          if-no-files-found: error
+
+  publish:
+    if: github.repository_id == '1168086007' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: verify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          name: verified-suite-release
+          path: ${{ runner.temp }}/suite
+      - name: Publish only the verified suite
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/suite-release.py publish "$RUNNER_TEMP/suite" --sha "$GITHUB_SHA"
